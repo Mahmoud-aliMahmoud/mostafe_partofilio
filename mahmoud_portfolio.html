@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mahmoud Ali | Web Developer</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg:      #f5f2eb;
+      --surface: #edeadf;
+      --card:    #ffffff;
+      --ink:     #1a1814;
+      --muted:   #7a7265;
+      --accent:  #c8622a;
+      --accent2: #3d6b5e;
+      --border:  #ddd9cf;
+      --serif:   'DM Serif Display', serif;
+      --sans-en: 'DM Sans', sans-serif;
+      --sans-ar: 'Cairo', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans-en);
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+    body.ar { font-family: var(--sans-ar); direction: rtl; }
+
+    /* lang visibility */
+    [data-lang="ar"]             { display: none; }
+    body.ar [data-lang="ar"]     { display: block; }
+    body.ar [data-lang="en"]     { display: none; }
+    span[data-lang="ar"]         { display: none; }
+    body.ar span[data-lang="ar"] { display: inline; }
+    body.ar span[data-lang="en"] { display: none; }
+    li[data-lang="ar"]           { display: none; }
+    body.ar li[data-lang="ar"]   { display: list-item; }
+    body.ar li[data-lang="en"]   { display: none; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.1rem 3.5rem;
+      background: rgba(245,242,235,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      color: var(--ink);
+      letter-spacing: 0.01em;
+    }
+    .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none;
+      font-size: 0.82rem; font-weight: 500;
+      letter-spacing: 0.07em; text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-right { display: flex; align-items: center; gap: 0.8rem; }
+
+    .lang-btn {
+      background: none; border: 1.5px solid var(--accent);
+      color: var(--accent); padding: 0.3rem 1rem;
+      border-radius: 100px; font-family: var(--sans-en);
+      font-size: 0.78rem; font-weight: 600; cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .lang-btn:hover { background: var(--accent); color: #fff; }
+
+    .cv-nav-btn {
+      background: var(--accent2); color: #fff;
+      border: none; padding: 0.38rem 1.1rem;
+      border-radius: 100px; font-size: 0.78rem;
+      font-weight: 600; cursor: pointer;
+      text-decoration: none; letter-spacing: 0.04em;
+      transition: opacity 0.2s, transform 0.2s;
+      display: inline-flex; align-items: center; gap: 0.4rem;
+    }
+    .cv-nav-btn:hover { opacity: 0.85; transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    #home {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 8rem 3.5rem 4rem;
+      gap: 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg-text {
+      position: absolute;
+      font-family: var(--serif);
+      font-size: clamp(8rem, 18vw, 16rem);
+      color: rgba(200,98,42,0.055);
+      bottom: -1rem; right: -1rem;
+      line-height: 1; pointer-events: none;
+      user-select: none; letter-spacing: -0.04em;
+    }
+
+    .hero-left { position: relative; z-index: 1; }
+
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 100px; padding: 0.3rem 1rem;
+      font-size: 0.75rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--accent2); margin-bottom: 1.5rem;
+      animation: fadeUp 0.7s ease both;
+    }
+    .hero-eyebrow::before {
+      content: ''; width: 6px; height: 6px;
+      border-radius: 50%; background: var(--accent2);
+    }
+
+    .hero-name {
+      font-family: var(--serif);
+      font-size: clamp(2.8rem, 5vw, 4.5rem);
+      line-height: 1.05; letter-spacing: -0.02em;
+      color: var(--ink);
+      animation: fadeUp 0.7s 0.08s ease both;
+    }
+    .hero-name em {
+      font-style: normal; color: var(--accent);
+    }
+
+    .hero-desc {
+      margin-top: 1.3rem;
+      color: var(--muted);
+      font-size: 1rem; font-weight: 300;
+      max-width: 420px; line-height: 1.8;
+      animation: fadeUp 0.7s 0.15s ease both;
+    }
+
+    .hero-cta {
+      margin-top: 2.2rem;
+      display: flex; gap: 0.8rem; flex-wrap: wrap;
+      animation: fadeUp 0.7s 0.22s ease both;
+    }
+    .btn-solid {
+      background: var(--accent); color: #fff;
+      border: none; padding: 0.7rem 1.8rem;
+      border-radius: 100px; font-weight: 600;
+      font-size: 0.88rem; cursor: pointer;
+      text-decoration: none; display: inline-block;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-solid:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(200,98,42,0.28); }
+
+    .btn-ghost {
+      background: none; color: var(--ink);
+      border: 1.5px solid var(--border);
+      padding: 0.7rem 1.8rem; border-radius: 100px;
+      font-weight: 600; font-size: 0.88rem;
+      cursor: pointer; text-decoration: none; display: inline-block;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    .hero-right {
+      position: relative; z-index: 1;
+      display: flex; flex-direction: column; gap: 1rem;
+      animation: fadeUp 0.7s 0.3s ease both;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.3rem 1.6rem;
+      display: flex; align-items: center; gap: 1.2rem;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .stat-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+    .stat-icon { font-size: 1.6rem; }
+    .stat-label {
+      font-size: 0.72rem; text-transform: uppercase;
+      letter-spacing: 0.09em; color: var(--muted); font-weight: 500;
+    }
+    .stat-val { font-weight: 700; font-size: 0.95rem; color: var(--ink); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── SECTION SHARED ── */
+    .section-wrap {
+      max-width: 1000px; margin: 0 auto;
+      padding: 6rem 2rem;
+    }
+    .section-tag {
+      font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 0.5rem;
+    }
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4vw, 3rem);
+      letter-spacing: -0.02em; color: var(--ink);
+      margin-bottom: 3rem;
+    }
+    hr.div { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+    /* ── ABOUT ── */
+    #about { background: var(--surface); }
+    .about-grid {
+      display: grid; grid-template-columns: 1.1fr 0.9fr;
+      gap: 3.5rem; align-items: start;
+    }
+    .about-text p {
+      color: var(--muted); font-size: 0.95rem;
+      margin-bottom: 1rem; line-height: 1.9;
+    }
+    .about-details { display: flex; flex-direction: column; gap: 0.9rem; }
+    .detail-row {
+      display: flex; align-items: flex-start; gap: 1rem;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 0.9rem 1.2rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .detail-row:hover { border-color: var(--accent); transform: translateX(4px); }
+    body.ar .detail-row:hover { transform: translateX(-4px); }
+    .detail-icon { font-size: 1.1rem; margin-top: 2px; }
+    .detail-lbl {
+      font-size: 0.68rem; text-transform: uppercase;
+      letter-spacing: 0.09em; color: var(--muted);
+      font-weight: 600; display: block;
+    }
+    .detail-val { font-size: 0.88rem; font-weight: 600; color: var(--ink); }
+
+    /* Experience timeline */
+    .timeline { display: flex; flex-direction: column; gap: 1.2rem; margin-top: 0.5rem; }
+    .t-item {
+      display: flex; gap: 1.2rem; align-items: flex-start;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.2rem 1.4rem;
+      transition: border-color 0.2s;
+    }
+    .t-item:hover { border-color: var(--accent2); }
+    .t-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--accent2); flex-shrink: 0; margin-top: 6px;
+    }
+    .t-role { font-weight: 700; font-size: 0.9rem; }
+    .t-date { font-size: 0.75rem; color: var(--accent); font-weight: 600; margin-top: 2px; }
+    .t-place { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--bg); }
+    .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; }
+    .skill-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 1.6rem;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      position: relative; overflow: hidden;
+    }
+    .skill-card::after {
+      content: ''; position: absolute;
+      bottom: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+    .skill-card:hover { transform: translateY(-4px); border-color: var(--border); box-shadow: 0 12px 32px rgba(0,0,0,0.08); }
+    .skill-card:hover::after { transform: scaleX(1); }
+    .sk-head {
+      font-size: 0.72rem; text-transform: uppercase;
+      letter-spacing: 0.12em; color: var(--accent2);
+      font-weight: 700; margin-bottom: 1rem;
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .tag {
+      background: rgba(61,107,94,0.08); color: var(--accent2);
+      border: 1px solid rgba(61,107,94,0.2);
+      border-radius: 100px; padding: 0.28rem 0.8rem;
+      font-size: 0.75rem; font-weight: 600;
+    }
+    .tag.warm {
+      background: rgba(200,98,42,0.08); color: var(--accent);
+      border-color: rgba(200,98,42,0.2);
+    }
+
+    /* Projects */
+    .projects-list { display: flex; flex-direction: column; gap: 1.2rem; margin-top: 1rem; }
+    .proj-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 1.6rem 1.8rem;
+      display: flex; gap: 1.5rem; align-items: flex-start;
+      transition: border-color 0.2s, transform 0.2s;
+      text-decoration: none; color: inherit;
+    }
+    .proj-card:hover { border-color: var(--accent); transform: translateX(5px); }
+    body.ar .proj-card:hover { transform: translateX(-5px); }
+    .proj-num {
+      font-family: var(--serif); font-size: 2.2rem;
+      color: var(--border); line-height: 1; flex-shrink: 0;
+    }
+    .proj-title { font-weight: 700; font-size: 0.97rem; margin-bottom: 0.3rem; }
+    .proj-desc { color: var(--muted); font-size: 0.84rem; line-height: 1.7; }
+    .proj-link { font-size: 0.75rem; color: var(--accent); margin-top: 0.4rem; font-weight: 600; }
+
+    /* Certs */
+    .cert-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+    .cert-item {
+      display: flex; align-items: center; gap: 0.9rem;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 0.9rem 1.2rem;
+      font-size: 0.84rem; transition: border-color 0.2s;
+    }
+    .cert-item:hover { border-color: var(--accent2); }
+    .cert-pip {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--accent); flex-shrink: 0;
+    }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--ink); color: #f5f2eb; }
+    #contact .section-title { color: #f5f2eb; }
+    #contact .section-tag { color: #c8622a; }
+    .contact-sub {
+      color: rgba(245,242,235,0.6);
+      max-width: 480px; margin: -1.5rem 0 2.5rem;
+      font-size: 0.95rem;
+    }
+    .contact-cards { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 2.5rem; }
+    .contact-card {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #f5f2eb; text-decoration: none;
+      padding: 0.7rem 1.4rem; border-radius: 100px;
+      font-size: 0.84rem; font-weight: 500;
+      transition: background 0.2s, border-color 0.2s, transform 0.2s;
+    }
+    .contact-card:hover {
+      background: rgba(200,98,42,0.2);
+      border-color: var(--accent); transform: translateY(-2px);
+    }
+    .cv-big-btn {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      background: var(--accent); color: #fff;
+      border: none; padding: 0.85rem 2.2rem;
+      border-radius: 100px; font-size: 0.95rem;
+      font-weight: 700; text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s; cursor: pointer;
+    }
+    .cv-big-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(200,98,42,0.4); }
+
+    footer {
+      background: var(--ink); text-align: center;
+      padding: 1.5rem 2rem; border-top: 1px solid rgba(255,255,255,0.07);
+      font-size: 0.72rem; color: rgba(245,242,235,0.35);
+      letter-spacing: 0.06em;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 0.9rem 1.2rem; }
+      .nav-links { display: none; }
+      #home { grid-template-columns: 1fr; padding: 7rem 1.5rem 3rem; gap: 2rem; }
+      .hero-bg-text { font-size: 6rem; }
+      .about-grid, .skills-grid, .cert-grid { grid-template-columns: 1fr; }
+      .section-wrap { padding: 4rem 1.2rem; }
+      .proj-card { flex-direction: column; gap: 0.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Mahmoud Ali</div>
+  <ul class="nav-links">
+    <li><a href="#home"><span data-lang="en">Home</span><span data-lang="ar">الرئيسية</span></a></li>
+    <li><a href="#about"><span data-lang="en">About</span><span data-lang="ar">عني</span></a></li>
+    <li><a href="#skills"><span data-lang="en">Skills</span><span data-lang="ar">المهارات</span></a></li>
+    <li><a href="#contact"><span data-lang="en">Contact</span><span data-lang="ar">تواصل</span></a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="lang-btn" onclick="toggleLang()">
+      <span data-lang="en">عربي</span>
+      <span data-lang="ar">English</span>
+    </button>
+    <a class="cv-nav-btn" href="https://drive.google.com/drive/folders/1ickxa66tJ_rpj_VU7JfOolpKVf5XiXOO" target="_blank">
+      ↓ <span data-lang="en">My CV</span><span data-lang="ar">سيرتي</span>
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-bg-text">dev</div>
+  <div class="hero-left">
+    <div class="hero-eyebrow">
+      <span data-lang="en">Web Developer · Assiut, Egypt</span>
+      <span data-lang="ar">مطوّر ويب · أسيوط، مصر</span>
+    </div>
+    <h1 class="hero-name">
+      <span data-lang="en">Mahmoud<br/><em>Ali</em></span>
+      <span data-lang="ar">محمود<br/><em>علي</em></span>
+    </h1>
+    <p class="hero-desc" data-lang="en">
+      Passionate programmer and web developer skilled in C#, HTML, CSS, and JavaScript. Building responsive digital experiences and exploring networking, Linux, and AI data annotation.
+    </p>
+    <p class="hero-desc" data-lang="ar">
+      مبرمج ومطور ويب شغوف بمهارات في C# وHTML وCSS وJavaScript. أبني تجارب رقمية متجاوبة وأستكشف الشبكات ولينكس وتحضير بيانات الذكاء الاصطناعي.
+    </p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-solid">
+        <span data-lang="en">Get in touch</span>
+        <span data-lang="ar">تواصل معي</span>
+      </a>
+      <a href="https://drive.google.com/drive/folders/1ickxa66tJ_rpj_VU7JfOolpKVf5XiXOO" target="_blank" class="btn-ghost">
+        ↓ <span data-lang="en">Download CV</span><span data-lang="ar">تحميل السيرة</span>
+      </a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="stat-card">
+      <div class="stat-icon">🎓</div>
+      <div>
+        <span class="stat-label"><span data-lang="en">University</span><span data-lang="ar">الجامعة</span></span>
+        <div class="stat-val" data-lang="en">German Technological College – Assiut</div>
+        <div class="stat-val" data-lang="ar">الكلية التكنولوجية الألمانية – أسيوط</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">💻</div>
+      <div>
+        <span class="stat-label"><span data-lang="en">Currently</span><span data-lang="ar">حالياً</span></span>
+        <div class="stat-val" data-lang="en">Web Developer &amp; Digital Egypt Pioneer</div>
+        <div class="stat-val" data-lang="ar">مطور ويب ورائد مصر الرقمية</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🌐</div>
+      <div>
+        <span class="stat-label"><span data-lang="en">Portfolio</span><span data-lang="ar">الموقع</span></span>
+        <div class="stat-val">mahmoudali-partofilio.vercel.app</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🗣</div>
+      <div>
+        <span class="stat-label"><span data-lang="en">Languages</span><span data-lang="ar">اللغات</span></span>
+        <div class="stat-val" data-lang="en">Arabic · English · German (Learning)</div>
+        <div class="stat-val" data-lang="ar">العربية · الإنجليزية · الألمانية (قيد التعلم)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="div"/>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-wrap">
+    <p class="section-tag"><span data-lang="en">01 / About</span><span data-lang="ar">01 / عني</span></p>
+    <h2 class="section-title"><span data-lang="en">Who I am</span><span data-lang="ar">من أنا</span></h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p data-lang="en">
+          I'm a Technology student at the German Technological College in Assiut (2024–2028), passionate about building software that solves real problems — from interactive web applications to secure networked systems.
+        </p>
+        <p data-lang="ar">
+          أنا طالب تكنولوجيا في الكلية التكنولوجية الألمانية بأسيوط (2024–2028)، شغوف ببناء برمجيات تحل مشاكل حقيقية — من تطبيقات الويب التفاعلية إلى الأنظمة الشبكية الآمنة.
+        </p>
+        <p data-lang="en">
+          I've completed training through the Digital Egypt Pioneers Initiative, the ITIDA Freelancing Program, and Front-End courses at ITI. I also hold a CCNA certificate from Cisco Networking Academy.
+        </p>
+        <p data-lang="ar">
+          أكملت تدريبات في مبادرة رواد مصر الرقمية وبرنامج ITIDA للعمل الحر ودورات الواجهة الأمامية في ITI. أحمل أيضاً شهادة CCNA من أكاديمية سيسكو.
+        </p>
+        <p data-lang="en">
+          Beyond coding, I'm expanding into AI data annotation and continuously sharpening my networking and Linux skills.
+        </p>
+        <p data-lang="ar">
+          إلى جانب البرمجة، أوسّع مهاراتي في تحضير بيانات الذكاء الاصطناعي وأطوّر باستمرار معرفتي بالشبكات ولينكس.
+        </p>
+
+        <!-- Experience -->
+        <h3 style="font-family: var(--serif); font-size: 1.3rem; margin: 2rem 0 1rem; letter-spacing:-0.01em;">
+          <span data-lang="en">Experience</span><span data-lang="ar">الخبرة</span>
+        </h3>
+        <div class="timeline">
+          <div class="t-item">
+            <div class="t-dot"></div>
+            <div>
+              <div class="t-role" data-lang="en">Web Developer</div>
+              <div class="t-role" data-lang="ar">مطور ويب</div>
+              <div class="t-date">10/2025 – Present</div>
+            </div>
+          </div>
+          <div class="t-item">
+            <div class="t-dot"></div>
+            <div>
+              <div class="t-role" data-lang="en">Hypermarket Manager</div>
+              <div class="t-role" data-lang="ar">مدير هايبر ماركت</div>
+              <div class="t-date">07/2025 – 10/2025</div>
+              <div class="t-place">Assiut</div>
+            </div>
+          </div>
+          <div class="t-item">
+            <div class="t-dot"></div>
+            <div>
+              <div class="t-role" data-lang="en">Online Book Sales</div>
+              <div class="t-role" data-lang="ar">بيع كتب مدرسية أونلاين</div>
+              <div class="t-date">07/2023 – 10/2023</div>
+            </div>
+          </div>
+          <div class="t-item">
+            <div class="t-dot"></div>
+            <div>
+              <div class="t-role" data-lang="en">Cashier – Restaurant</div>
+              <div class="t-role" data-lang="ar">كاشير – مطعم</div>
+              <div class="t-date">06/2019 – 09/2021</div>
+              <div class="t-place">Cairo</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-details">
+        <div class="detail-row">
+          <span class="detail-icon">📧</span>
+          <div>
+            <span class="detail-lbl">Email</span>
+            <span class="detail-val">mahmoudalimahmoudgad@gmail.com</span>
+          </div>
+        </div>
+        <div class="detail-row">
+          <span class="detail-icon">📞</span>
+          <div>
+            <span class="detail-lbl"><span data-lang="en">Phone</span><span data-lang="ar">الهاتف</span></span>
+            <span class="detail-val">01104537745</span>
+          </div>
+        </div>
+        <div class="detail-row">
+          <span class="detail-icon">📍</span>
+          <div>
+            <span class="detail-lbl"><span data-lang="en">Location</span><span data-lang="ar">الموقع</span></span>
+            <span class="detail-val">Assiut, Egypt</span>
+          </div>
+        </div>
+        <div class="detail-row">
+          <span class="detail-icon">💼</span>
+          <div>
+            <span class="detail-lbl">LinkedIn</span>
+            <span class="detail-val">mahmoud-ali-7720112bb</span>
+          </div>
+        </div>
+        <div class="detail-row">
+          <span class="detail-icon">🐙</span>
+          <div>
+            <span class="detail-lbl">GitHub</span>
+            <span class="detail-val">Mahmoud-aliMahmoud</span>
+          </div>
+        </div>
+        <div class="detail-row">
+          <span class="detail-icon">🌐</span>
+          <div>
+            <span class="detail-lbl">Portfolio</span>
+            <span class="detail-val">mahmoudali-partofilio.vercel.app</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="div"/>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-wrap">
+    <p class="section-tag"><span data-lang="en">02 / Skills</span><span data-lang="ar">02 / المهارات</span></p>
+    <h2 class="section-title"><span data-lang="en">What I work with</span><span data-lang="ar">ما أعمل به</span></h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <p class="sk-head"><span data-lang="en">Front-End</span><span data-lang="ar">الواجهة الأمامية</span></p>
+        <div class="tags">
+          <span class="tag">HTML</span>
+          <span class="tag">CSS</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">Responsive Design</span>
+          <span class="tag">WordPress</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <p class="sk-head"><span data-lang="en">Back-End & Databases</span><span data-lang="ar">الخلفية وقواعد البيانات</span></p>
+        <div class="tags">
+          <span class="tag warm">API Development</span>
+          <span class="tag warm">SQL Optimization</span>
+          <span class="tag warm">C# Programming</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <p class="sk-head"><span data-lang="en">Networking & Systems</span><span data-lang="ar">الشبكات والأنظمة</span></p>
+        <div class="tags">
+          <span class="tag">CCNA</span>
+          <span class="tag">Linux</span>
+          <span class="tag">Cybersecurity</span>
+          <span class="tag">Network Security</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <p class="sk-head"><span data-lang="en">Other & Soft Skills</span><span data-lang="ar">مهارات أخرى وشخصية</span></p>
+        <div class="tags">
+          <span class="tag warm">Data Annotation</span>
+          <span class="tag warm">AI / ML Support</span>
+          <span class="tag warm">Communication</span>
+          <span class="tag warm">Teamwork</span>
+          <span class="tag warm">Problem-Solving</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Projects -->
+    <br/><br/>
+    <p class="section-tag"><span data-lang="en">03 / Projects</span><span data-lang="ar">03 / المشاريع</span></p>
+    <h2 class="section-title"><span data-lang="en">Things I've built</span><span data-lang="ar">ما قمت ببنائه</span></h2>
+    <div class="projects-list">
+      <a class="proj-card" href="https://d-ahmed-website.vercel.app/" target="_blank">
+        <div class="proj-num">01</div>
+        <div>
+          <p class="proj-title" data-lang="en">Medical Website Development Service</p>
+          <p class="proj-title" data-lang="ar">خدمة تطوير مواقع طبية</p>
+          <p class="proj-desc" data-lang="en">Modern, responsive, bilingual medical websites for doctors and clinics — helping patients access info and connect with providers.</p>
+          <p class="proj-desc" data-lang="ar">مواقع طبية عصرية ومتجاوبة وثنائية اللغة للأطباء والعيادات — تساعد المرضى على الوصول للمعلومات والتواصل مع مقدمي الرعاية.</p>
+          <p class="proj-link">↗ d-ahmed-website.vercel.app</p>
+        </div>
+      </a>
+      <div class="proj-card">
+        <div class="proj-num">02</div>
+        <div>
+          <p class="proj-title" data-lang="en">MultiServe – C# Chat & File Transfer App</p>
+          <p class="proj-title" data-lang="ar">MultiServe – تطبيق دردشة ونقل ملفات بـ C#</p>
+          <p class="proj-desc" data-lang="en">Multi-client server application with secure authentication, real-time chat, file transfer, and DNS support, built with a focus on networking and usability.</p>
+          <p class="proj-desc" data-lang="ar">تطبيق خادم متعدد العملاء مع مصادقة آمنة، دردشة فورية، نقل ملفات، ودعم DNS — مع تركيز على الشبكات وسهولة الاستخدام.</p>
+        </div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-num">03</div>
+        <div>
+          <p class="proj-title" data-lang="en">Network Project: HQ & Branch Secure Connection</p>
+          <p class="proj-title" data-lang="ar">مشروع شبكي: ربط آمن بين المقر الرئيسي والفروع</p>
+          <p class="proj-desc" data-lang="en">Designed and implemented secure communication setup between company headquarters and branch offices using network engineering principles.</p>
+          <p class="proj-desc" data-lang="ar">تصميم وتنفيذ اتصال آمن بين المقر الرئيسي لشركة وفروعها باستخدام مبادئ هندسة الشبكات.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Certificates -->
+    <br/><br/>
+    <p class="section-tag"><span data-lang="en">04 / Certificates & Training</span><span data-lang="ar">04 / الشهادات والتدريب</span></p>
+    <h2 class="section-title"><span data-lang="en">Credentials</span><span data-lang="ar">الشهادات والدورات</span></h2>
+    <div class="cert-grid">
+      <div class="cert-item"><div class="cert-pip"></div><span data-lang="en">HTML, CSS & JavaScript — Mahara-Tech (2024)</span><span data-lang="ar">HTML وCSS وJavaScript — مهارتك (2024)</span></div>
+      <div class="cert-item"><div class="cert-pip"></div><span data-lang="en">CCNA — Cisco Networking Academy (2025)</span><span data-lang="ar">CCNA — أكاديمية سيسكو (2025)</span></div>
+      <div class="cert-item"><div class="cert-pip"></div><span data-lang="en">Introduction to Cybersecurity — Cisco (2025)</span><span data-lang="ar">مقدمة في الأمن السيبراني — سيسكو (2025)</span></div>
+      <div class="cert-item"><div class="cert-pip"></div><span data-lang="en">Front-End Web Dev — ITI (Jan–Mar 2024)</span><span data-lang="ar">تطوير الواجهة الأمامية — ITI (يناير–مارس 2024)</span></div>
+      <div class="cert-item"><div class="cert-pip"></div><span data-lang="en">ITIDA Freelancing Program (Jun–Oct 2025)</span><span data-lang="ar">برنامج العمل الحر ITIDA (يونيو–أكتوبر 2025)</span></div>
+      <div class="cert-item"><div class="cert-pip"></div><span data-lang="en">Digital Egypt Pioneers Initiative (Nov 2025–Present)</span><span data-lang="ar">مبادرة رواد مصر الرقمية (نوفمبر 2025–الآن)</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="background:var(--ink);">
+  <div class="section-wrap">
+    <p class="section-tag"><span data-lang="en">05 / Contact</span><span data-lang="ar">05 / تواصل</span></p>
+    <h2 class="section-title"><span data-lang="en">Let's work together</span><span data-lang="ar">لنعمل معاً</span></h2>
+    <p class="contact-sub" data-lang="en">Have a project or just want to connect? Reach out through any channel below.</p>
+    <p class="contact-sub" data-lang="ar">هل لديك مشروع أو تريد التواصل؟ تفضل عبر أي قناة أدناه.</p>
+    <div class="contact-cards">
+      <a class="contact-card" href="mailto:mahmoudalimahmoudgad@gmail.com">✉ mahmoudalimahmoudgad@gmail.com</a>
+      <a class="contact-card" href="tel:+201104537745">📞 01104537745</a>
+      <a class="contact-card" href="https://linkedin.com/in/mahmoud-ali-7720112bb" target="_blank">in LinkedIn</a>
+      <a class="contact-card" href="https://github.com/Mahmoud-aliMahmoud" target="_blank">⌥ GitHub</a>
+      <a class="contact-card" href="https://mahmoudali-partofilio.vercel.app" target="_blank">🌐 Portfolio</a>
+    </div>
+    <a class="cv-big-btn" href="https://drive.google.com/drive/folders/1ickxa66tJ_rpj_VU7JfOolpKVf5XiXOO" target="_blank">
+      ↓ <span data-lang="en">Download My CV</span><span data-lang="ar">تحميل سيرتي الذاتية</span>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <span data-lang="en">© 2026 Mahmoud Ali · Web Developer from Assiut, Egypt</span>
+  <span data-lang="ar">© 2026 محمود علي · مطور ويب من أسيوط، مصر</span>
+</footer>
+
+<script>
+  function toggleLang() {
+    const body = document.body;
+    const isAr = body.classList.toggle('ar');
+    document.documentElement.lang = isAr ? 'ar' : 'en';
+    document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+  }
+</script>
+</body>
+</html>
